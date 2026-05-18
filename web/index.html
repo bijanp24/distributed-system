@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Distributed System — Health Check</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 640px; margin: 4rem auto; padding: 0 1rem; }
+    .row { display: flex; justify-content: space-between; padding: 0.5rem 0; border-bottom: 1px solid #eee; }
+    .ok   { color: #0a7d28; }
+    .fail { color: #b00020; }
+  </style>
+</head>
+<body>
+  <h1>Distributed System</h1>
+  <p>Placeholder UI — replace with Angular app. Probes services through the gateway.</p>
+  <div class="row"><span>Core API</span><span id="core">checking...</span></div>
+  <div class="row"><span>AI Service</span><span id="ai">checking...</span></div>
+  <script>
+    async function probe(url, el) {
+      try {
+        const r = await fetch(url);
+        el.textContent = r.ok ? 'OK' : 'FAIL ' + r.status;
+        el.className = r.ok ? 'ok' : 'fail';
+      } catch (e) {
+        el.textContent = 'FAIL ' + e.message;
+        el.className = 'fail';
+      }
+    }
+    probe('/api/health', document.getElementById('core'));
+    probe('/api/ai/health', document.getElementById('ai'));
+  </script>
+</body>
+</html>
